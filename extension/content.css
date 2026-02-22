@@ -1,0 +1,83 @@
+/* AI Forensics Overlay Styling */
+
+.ai-forensics-btn {
+    position: absolute;
+    z-index: 10000;
+    padding: 6px 12px;
+    background: #4F46E5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: 'Inter', sans-serif;
+    pointer-events: auto;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.ai-forensics-btn.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ai-forensics-btn:hover {
+    background: #4338CA;
+    transform: scale(1.05);
+}
+
+.ai-forensics-badge {
+    position: absolute;
+    z-index: 9999;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.ai-forensics-badge.real {
+    background: #10B981;
+}
+
+.ai-forensics-badge.fake {
+    background: #EF4444;
+}
+
+.ai-forensics-badge.uncertain {
+    background: #F59E0B;
+}
+
+.ai-forensics-region {
+    position: absolute;
+    z-index: 9998;
+    border: 2px solid #EF4444;
+    background: rgba(239, 68, 68, 0.1);
+    pointer-events: none;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+    border-radius: 4px;
+}
+
+.ai-forensics-loader {
+    position: absolute;
+    z-index: 10001;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: ai-spin 0.8s linear infinite;
+}
+
+@keyframes ai-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

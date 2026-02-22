@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Digital Forensics Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+
+    <!-- ── HEADER ─────────────────────────────────────── -->
+    <header class="header">
+        <div class="header-brand">
+            <div class="header-icon">🔬</div>
+            <div>
+                <div class="header-title">AI Forensics</div>
+                <div class="header-subtitle">Deepfake Detection Engine</div>
+            </div>
+        </div>
+        <div class="header-badge" id="status-badge">Ready</div>
+    </header>
+
+    <!-- ── INPUT SECTION ──────────────────────────────── -->
+    <section class="input-section" id="input-section">
+        <div class="input-wrapper">
+            <span class="input-icon">🔗</span>
+            <input type="url" id="media-url" class="url-input" placeholder="Paste image or video URL to analyze..."
+                autocomplete="off" spellcheck="false" />
+        </div>
+
+        <div class="type-selector">
+            <button class="type-btn active" id="type-image" data-type="image">
+                🖼️ Image
+            </button>
+            <button class="type-btn" id="type-video" data-type="video">
+                🎥 Video
+            </button>
+        </div>
+
+        <button class="analyze-btn" id="analyze-btn">
+            <span class="btn-icon">🔍</span>
+            Analyze Media
+        </button>
+
+        <div class="auto-scan-status">
+            <span class="pulse-icon"></span>
+            Automatic page scanning active
+        </div>
+    </section>
+
+    <!-- ── LOADING STATE ──────────────────────────────── -->
+    <section class="loading-section" id="loading-section" style="display:none;">
+        <div class="loading-spinner"></div>
+        <div class="loading-title" id="loading-title">Initializing Analysis...</div>
+        <div class="loading-sub">Multi-layer ensemble engine running</div>
+        <div class="loading-layers">
+            <div class="layer-item" id="layer-cnn">
+                <span class="layer-dot dot-waiting"></span>
+                CNN Face Analysis
+            </div>
+            <div class="layer-item" id="layer-fft">
+                <span class="layer-dot dot-waiting"></span>
+                FFT Frequency Scan
+            </div>
+            <div class="layer-item" id="layer-noise">
+                <span class="layer-dot dot-waiting"></span>
+                Noise Pattern Check
+            </div>
+        </div>
+    </section>
+
+    <!-- ── MAIN RESULTS ───────────────────────────────── -->
+    <section class="results-section" id="results-section" style="display:none;">
+
+        <!-- BIG VERDICT CARD -->
+        <div class="verdict-card" id="verdict-card">
+            <div class="verdict-emoji" id="verdict-emoji">⚠️</div>
+            <div class="verdict-headline" id="verdict-headline">Analyzing...</div>
+            <div class="verdict-risk-label">Manipulation Risk</div>
+            <div class="verdict-risk-bar-wrap">
+                <div class="verdict-risk-bar-bg">
+                    <div class="verdict-risk-bar-fill" id="risk-bar-fill"></div>
+                </div>
+                <div class="verdict-risk-pct" id="risk-pct">0%</div>
+            </div>
+            <div class="verdict-confidence" id="verdict-confidence">Confidence: —</div>
+        </div>
+
+        <!-- WHY WE THINK THIS -->
+        <div class="section-block">
+            <div class="section-title">💡 Why We Think This</div>
+            <ul class="explanation-list" id="explanation-list"></ul>
+        </div>
+
+        <!-- WHAT YOU SHOULD DO -->
+        <div class="section-block advice-block" id="advice-block">
+            <div class="section-title" id="advice-title">📋 What You Should Do</div>
+            <ul class="advice-list" id="advice-list"></ul>
+        </div>
+
+        <!-- TEMPORAL INSTABILITY (video only) -->
+        <div class="section-block temporal-block" id="temporal-block" style="display:none;">
+            <div class="section-title">📊 Temporal Consistency</div>
+            <div class="temporal-row">
+                <div class="temporal-label">Frame Instability Index</div>
+                <div class="temporal-score" id="temporal-score">—</div>
+            </div>
+            <div class="temporal-bar-bg">
+                <div class="temporal-bar-fill" id="temporal-bar-fill" style="width:0%"></div>
+            </div>
+        </div>
+
+        <!-- RESULTS LIST (For Page Scraping) -->
+        <div id="results-list-section" style="display:none;">
+            <div class="section-title">📦 Detected Media Analysis</div>
+            <div id="results-list-container" class="results-list-container"></div>
+        </div>
+
+        <!-- TECHNICAL DETAILS (collapsible) -->
+        <details class="tech-details">
+            <summary class="tech-summary">
+                <span>🔧 View Technical Details</span>
+                <span class="tech-arrow">›</span>
+            </summary>
+            <div class="tech-content" id="tech-content">
+                <div class="tech-row">
+                    <span class="tech-key">CNN Model</span>
+                    <span class="tech-val" id="tech-cnn-model">—</span>
+                </div>
+                <div class="tech-row">
+                    <span class="tech-key">Face Detection</span>
+                    <span class="tech-val">MTCNN</span>
+                </div>
+                <div class="tech-row">
+                    <span class="tech-key">Frequency Analysis</span>
+                    <span class="tech-val">FFT-based anomaly detection</span>
+                </div>
+                <div class="tech-row">
+                    <span class="tech-key">Noise Analysis</span>
+                    <span class="tech-val">Pixel correlation analysis</span>
+                </div>
+                <div class="tech-row">
+                    <span class="tech-key">Analysis Mode</span>
+                    <span class="tech-val" id="tech-mode">—</span>
+                </div>
+                <div class="tech-row">
+                    <span class="tech-key">Input Resolution</span>
+                    <span class="tech-val" id="tech-resolution">299×299</span>
+                </div>
+                <div class="tech-row">
+                    <span class="tech-key">CNN Score</span>
+                    <span class="tech-val" id="tech-cnn-score">—</span>
+                </div>
+                <div class="tech-row">
+                    <span class="tech-key">FFT Score</span>
+                    <span class="tech-val" id="tech-fft-score">—</span>
+                </div>
+                <div class="tech-row">
+                    <span class="tech-key">Noise Score</span>
+                    <span class="tech-val" id="tech-noise-score">—</span>
+                </div>
+                <div class="tech-row">
+                    <span class="tech-key">Ensemble Score</span>
+                    <span class="tech-val" id="tech-ensemble-score">—</span>
+                </div>
+                <div class="tech-row">
+                    <span class="tech-key">Faces Detected</span>
+                    <span class="tech-val" id="tech-faces">—</span>
+                </div>
+                <div class="tech-disclaimer" id="tech-disclaimer">AI-assisted analysis. Not a legal determination.</div>
+            </div>
+        </details>
+
+        <!-- RETRY BUTTON -->
+        <button class="retry-btn" id="retry-btn">← Analyze Another</button>
+
+    </section>
+
+    <!-- ── ERROR STATE ────────────────────────────────── -->
+    <section class="error-section" id="error-section" style="display:none;">
+        <div class="error-icon">⚠️</div>
+        <div class="error-title">Analysis Failed</div>
+        <div class="error-message" id="error-message">Something went wrong. Please try again.</div>
+        <div class="error-tips">
+            <div>• Make sure the URL is publicly accessible</div>
+            <div>• Ensure the backend is running on port 8000</div>
+            <div>• Try a direct image/video link (not a webpage)</div>
+        </div>
+        <button class="retry-btn" id="error-retry-btn">← Try Again</button>
+    </section>
+
+    <!-- ── FOOTER ─────────────────────────────────────── -->
+    <footer class="footer">
+        <span>AI Forensics Engine</span>
+        <span class="footer-dot">·</span>
+        <span>Ensemble v2.0</span>
+    </footer>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
